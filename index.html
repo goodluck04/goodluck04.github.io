@@ -24,7 +24,6 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -66,12 +65,14 @@
       font-size: 1.15rem;
       color: var(--navy);
       letter-spacing: -0.02em;
+      text-decoration: none;
     }
 
     .nav-links {
       display: flex;
-      gap: 28px;
+      gap: 24px;
       list-style: none;
+      align-items: center;
     }
 
     .nav-links a {
@@ -83,6 +84,20 @@
     }
 
     .nav-links a:hover { color: var(--navy); }
+
+    .nav-cv {
+      background: var(--navy) !important;
+      color: var(--white) !important;
+      padding: 8px 16px !important;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+    }
+
+    .nav-cv:hover {
+      background: var(--navy-dark) !important;
+      text-decoration: none !important;
+    }
 
     /* HERO */
     .hero {
@@ -156,14 +171,15 @@
       text-decoration: none;
     }
 
-    /* SECTIONS */
-    section {
-      padding: 64px 0;
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      border-radius: 6px;
     }
 
-    section:nth-child(even) {
-      background: var(--gray);
-    }
+    /* SECTIONS */
+    section { padding: 64px 0; }
+    section:nth-child(even) { background: var(--gray); }
 
     .section-title {
       font-size: 1.5rem;
@@ -181,7 +197,6 @@
       border-radius: 2px;
     }
 
-    /* ABOUT */
     .about-text {
       color: var(--muted);
       font-size: 1.05rem;
@@ -263,24 +278,45 @@
       margin-bottom: 16px;
     }
 
-    .project-card .tags {
-      margin-bottom: 16px;
+    .project-card .tags { margin-bottom: 16px; }
+    .project-card .tag { font-size: 0.75rem; }
+
+    .project-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .project-card .tag {
-      font-size: 0.75rem;
-    }
-
-    .project-link {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--blue);
+    .btn-project {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
     }
 
-    .project-link:hover { text-decoration: underline; }
+    .btn-project:hover {
+      background: var(--navy-dark);
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .btn-project-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+
+    .btn-project-outline:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
 
     /* EXPERIENCE */
     .exp-item {
@@ -327,7 +363,6 @@
 
     .exp-item li { margin-bottom: 6px; }
 
-    /* EDUCATION & CERTS */
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -336,7 +371,7 @@
 
     @media (max-width: 640px) {
       .two-col { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      .nav-links li:not(:last-child) { display: none; }
     }
 
     .info-card {
@@ -369,9 +404,7 @@
     .info-card li { margin-bottom: 4px; }
 
     /* CONTACT */
-    .contact-section {
-      text-align: center;
-    }
+    .contact-section { text-align: center; }
 
     .contact-links {
       display: flex;
@@ -403,7 +436,6 @@
       text-decoration: none;
     }
 
-    /* FOOTER */
     footer {
       padding: 28px 0;
       text-align: center;
@@ -425,6 +457,12 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="https://github.com/goodluck04/goodluck04.github.io/raw/main/Goodluck-CV.pdf"
+             class="nav-cv" target="_blank" rel="noopener">
+            Resume (Goodluck-CV)
+          </a>
+        </li>
       </ul>
     </div>
   </nav>
@@ -439,12 +477,16 @@
       </p>
       <div class="hero-btns">
         <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="https://github.com/goodluck04/goodluck04.github.io/raw/main/Goodluck-CV.pdf"
+           class="btn btn-outline" target="_blank" rel="noopener">
+          Download CV
+        </a>
         <a href="#contact" class="btn btn-outline">Get in Touch</a>
       </div>
     </div>
   </header>
 
-  <!-- ABOUT / SUMMARY -->
+  <!-- ABOUT -->
   <section id="about">
     <div class="container">
       <h2 class="section-title">About</h2>
@@ -514,7 +556,10 @@
             <span class="tag">DAX</span>
             <span class="tag">Data Modeling</span>
           </div>
-          <a href="#" class="project-link" target="_blank" rel="noopener">View Project →</a>
+          <div class="project-actions">
+            <a href="https://github.com/goodluck04/Sales-Performance-Analytics-Dashboard"
+               class="btn-project" target="_blank" rel="noopener">View Project</a>
+          </div>
         </article>
 
         <article class="project-card">
@@ -525,7 +570,10 @@
             <span class="tag">SQL</span>
             <span class="tag">CTEs</span>
           </div>
-          <a href="#" class="project-link" target="_blank" rel="noopener">View Project →</a>
+          <div class="project-actions">
+            <a href="https://github.com/goodluck04/Data-Analyst-Job-Market-Analysis"
+               class="btn-project" target="_blank" rel="noopener">View Project</a>
+          </div>
         </article>
 
         <article class="project-card">
@@ -536,7 +584,10 @@
             <span class="tag">PostgreSQL</span>
             <span class="tag">RLS</span>
           </div>
-          <a href="#" class="project-link" target="_blank" rel="noopener">View Project →</a>
+          <div class="project-actions">
+            <a href="https://github.com/goodluck04/Insurance-Portfolio-Analytics-Dashboard"
+               class="btn-project" target="_blank" rel="noopener">View Project</a>
+          </div>
         </article>
 
         <article class="project-card">
@@ -547,7 +598,10 @@
             <span class="tag">Pandas</span>
             <span class="tag">EDA</span>
           </div>
-          <a href="#" class="project-link" target="_blank" rel="noopener">View Project →</a>
+          <div class="project-actions">
+            <a href="https://github.com/goodluck04/Google-Play-Store-App-Performance-Analysis-Project"
+               class="btn-project" target="_blank" rel="noopener">View Project</a>
+          </div>
         </article>
 
       </div>
@@ -608,6 +662,8 @@
         <a href="mailto:goodluckkumar04@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/goodluck04" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/goodluck04" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/goodluck04/goodluck04.github.io/raw/main/Goodluck-CV.pdf"
+           target="_blank" rel="noopener">Resume (Goodluck-CV)</a>
       </div>
     </div>
   </section>
